@@ -9,8 +9,8 @@ const CFG_KEY = 'apexgp.lastcfg.v1';
 const $ = (sel, root = document) => root.querySelector(sel);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
-export function bestLapFor(trackId) { const v = parseFloat(localStorage.getItem('apexgp.best.' + trackId)); return isFinite(v) ? v : null; }
-export function saveBestLap(trackId, t) { const b = bestLapFor(trackId); if (b == null || t < b) { localStorage.setItem('apexgp.best.' + trackId, String(t)); return true; } return false; }
+export function bestLapFor(trackId) { let v = NaN; try { v = parseFloat(localStorage.getItem('apexgp.best.' + trackId)); } catch (e) { /* storage unavailable */ } return isFinite(v) ? v : null; }
+export function saveBestLap(trackId, t) { const b = bestLapFor(trackId); if (b == null || t < b) { try { localStorage.setItem('apexgp.best.' + trackId, String(t)); } catch (e) { /* storage unavailable */ } return true; } return false; }
 
 // Track preview drawing
 const trackPointCache = new Map();
